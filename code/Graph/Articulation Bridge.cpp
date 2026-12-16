@@ -3,7 +3,6 @@ vector <int> G[N];
 bool visited[N];
 int disc[N], low[N];
 vector <pair <int, int>> bridges;
-
 void DFS(int v, int par = -1){
     visited[v] = true;
     disc[v] = low[v] = timer;

@@ -1,9 +1,9 @@
-# KUET_FinalSlash - Team Reference Notebook
+# KUET_Deadlock - Team Reference Notebook
 
 [![Python](https://img.shields.io/badge/python-3%2B-blue)](https://www.python.org/)
 [![License](https://img.shields.io/badge/license-CC--BY--SA-lightgrey)](LICENSE)
 
-A compact, LaTeX-based competitive programming reference compiled and maintained by the KUET_FinalSlash team.
+A compact, LaTeX-based competitive programming reference compiled and maintained by the KUET_Deadlock team.
 
 This repository contains algorithms, data-structure snippets, math notes, and a generator to produce a printable PDF team notebook.
 
@@ -166,6 +166,7 @@ sudo apt install texlive-latex-extra texlive-fonts-recommended -y
 
 ## Credits
 
+- KUET_Deadlock (Kazi Rifat Al Muin, Siyam Khan, Niyamul Kabir Sajid)
 - KUET_FinalSlash (Kazi Rifat Al Muin, Siyam Khan, Sk. Nazmus Salehin Nirob)
 - KUET_NlogN (Kazi Rifat Al Muin, Hassan Mohammad Naquibul Hoque, Siyam Khan)
 - KUET_Anarosh (Kazi Rifat Al Muin, Md Arifur Rahman, Hassan Mohammad Naquibul Hoque)

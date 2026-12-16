@@ -3,7 +3,6 @@ vector<int>adj[mx];
 bool b[mx];
 int cpar[mx];
 vector<int>ctree[mx];
-
 void calculatesize(ll u,ll par){
 	subsize[u]=1;
 	for(ll i=0;i<(ll)adj[u].size();i++){

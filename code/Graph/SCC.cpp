@@ -7,7 +7,6 @@ void dfs(int at) {
   stak.push_back(at);
   onstack[at] = true;
   tin[at] = low[at] = ++timer;
-
   for (int to : adj[at]) {
     if (!tin[to]) {
       dfs(to);

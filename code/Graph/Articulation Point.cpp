@@ -3,7 +3,6 @@ bool visited[N];
 int disc[N], low[N];
 bool mark[N]; // articulation point marker
 int timer;
-
 void DFS(int v, int par = -1){
     visited[v] = true;
     disc[v] = low[v] = timer;
