@@ -47,5 +47,5 @@ next number after x with the same number of bits set.
   __builtin_popcountll(x) // for long long
 # __builtin_clz(x) // number of leading zeros
   __builtin_ctz(x) // number of trailing zeros, they also have long long version
-
+  
 // __int128 for 128 bit integer operations

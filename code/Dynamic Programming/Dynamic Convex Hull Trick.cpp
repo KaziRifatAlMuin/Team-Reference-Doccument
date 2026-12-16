@@ -1,6 +1,5 @@
 const int N = 3e5 + 9;
 const int mod = 1e9 + 7;
-
 //add lines with -m and -b and return -ans to
 //make this code work for minimums.(not -x)
 const ll inf = -(1LL << 62);

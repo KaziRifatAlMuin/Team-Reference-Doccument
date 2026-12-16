@@ -100,7 +100,6 @@ for(int k = 0; k < n; k++){
         }
     }
 }
-
 // MST - Kruskal
 int Find(int x) {
     if(parent[x] != x) parent[x] = Find(parent[x]);

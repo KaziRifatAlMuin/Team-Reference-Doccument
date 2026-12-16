@@ -238,4 +238,33 @@ According to Pick’s Theorem We can calculate the area of any polygon by just c
     \item Centroid of tetrahedron with vertices $A,B,C,D$: $\big(\frac{x_A+x_B+x_C+x_D}{4}, \frac{y_A+y_B+y_C+y_D}{4}, \frac{z_A+z_B+z_C+z_D}{4}\big)$
     \item Sphere of radius r: surface $S = 4\pi r^2$, volume $V = \frac{4}{3}\pi r^3$
     \item Right circular cone (radius r, height h): $V = \frac{1}{3}\pi r^2 h$, lateral area $\pi r \sqrt{r^2 + h^2}$
+    \item Cylinder (radius r, height h): $V = \pi r^2 h$, lateral area $2\pi r h$
+    \item Squared distance between two 3D points (avoids square root):
+    $d^2=(x_2-x_1)^2+(y_2-y_1)^2+(z_2-z_1)^2$
+    \item Closest point on line $\vec{r}=\vec{a}+t\vec{d}$ to point $P$:
+    $t=\frac{(\vec{P}-\vec{a})\cdot\vec{d}}{\vec{d}\cdot\vec{d}},\quad
+    Q=\vec{a}+t\vec{d}$
+    \item Closest points on two non-parallel lines
+    $\vec{r}=\vec{a}+s\vec{u}$ and $\vec{r}=\vec{b}+t\vec{v}$:
+    $s=\frac{(\vec{b}-\vec{a})\cdot\vec{u}-(\vec{b}-\vec{a})\cdot\vec{v}\frac{\vec{u}\cdot\vec{v}}{\vec{v}\cdot\vec{v}}}
+    {\vec{u}\cdot\vec{u}-\frac{(\vec{u}\cdot\vec{v})^2}{\vec{v}\cdot\vec{v}}}$
+    \item Barycentric coordinates of point $P$ in triangle $ABC$:
+    $P=\frac{\alpha A+\beta B+\gamma C}{\alpha+\beta+\gamma}$
+    \item Circumcenter of a tetrahedron: equidistant from all four vertices; solve
+    $2(O-A)\cdot(B-A)=|B-A|^2$,
+    $2(O-A)\cdot(C-A)=|C-A|^2$,
+    $2(O-A)\cdot(D-A)=|D-A|^2$
+    \item Incenter of a tetrahedron with opposite face areas $A_1,A_2,A_3,A_4$:
+    $I=\frac{A_1P_1+A_2P_2+A_3P_3+A_4P_4}{A_1+A_2+A_3+A_4}$
+    \item Solid angle of a triangle with vectors $\vec{a},\vec{b},\vec{c}$ from the observation point:
+    $\Omega=2\arctan\left(
+    \frac{|\vec{a}\cdot(\vec{b}\times\vec{c})|}
+    {|\vec{a}||\vec{b}||\vec{c}|+
+    (\vec{a}\cdot\vec{b})|\vec{c}|+
+    (\vec{b}\cdot\vec{c})|\vec{a}|+
+    (\vec{c}\cdot\vec{a})|\vec{b}|}
+    \right)$
+    \item Intersection of two non-parallel planes with normals $\vec{n}_1,\vec{n}_2$:
+    Direction vector of intersection line:
+    $\vec{d}=\vec{n}_1\times\vec{n}_2$
 \end{itemize}
