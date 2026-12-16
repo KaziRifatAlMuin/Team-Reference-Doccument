@@ -1,24 +1,34 @@
-struct info{
-    ll v, w;
-    bool const operator < (const info node) const{
-        return w > node.w;
+void bfs(int node) {
+    queue<int> q;
+    q.push(node); vis[node]=1;
+    while(q.size()) {
+        int cur_ver=q.front(); q.pop();
+        for(auto &child:g[cur_ver]) {
+            if(vis[child])continue;
+            q.push(child);
+            vis[child]=1;
+        }
     }
-};
-void dijkstra(int start){
-    fill(dist, dist + N, 1e17);
-    dist[start] = 0;
-    priority_queue <info> q;
-    q.push({start, 0});
-    while(!q.empty()){
-        info cur = q.top();
-        q.pop();
-        if(cur.w > dist[cur.v]) continue;
-        for(auto x : G[cur.v]){
-            ll v = x.first;
-            ll w = x.second;
-            if(dist[v] > cur.w + w){
-                dist[v] = cur.w + w;
-                q.push({v, dist[v]});
+}
+//dijkstra
+vector<pair<int,int>> g[N];
+void dijkstra(int source) {
+    vector<ll> dis(N,inf);
+    vector<bool> vis(N,0);
+    set<pair<ll,int>> st; //weight,node but in graph node,weight
+    st.insert({0,source});
+    dis[source]=0;
+    while(st.size()) {
+        auto [wt,nd]=*st.begin();
+        st.erase(st.begin());
+        if(vis[nd])continue;
+        vis[nd]=1;
+        for(auto &child:g[nd]) {
+            int cnd=child.first;
+            ll cwt=child.second;
+            if(dis[nd]+cwt<dis[cnd]) {
+                dis[cnd]=cwt+dis[nd];
+                st.insert({dis[cnd],cnd});
             }
         }
     }

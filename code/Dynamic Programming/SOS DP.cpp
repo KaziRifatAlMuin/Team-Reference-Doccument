@@ -1,18 +1,40 @@
-//iterative version
-for(int mask = 0; mask < (1<<N); ++mask){
-	dp[mask][-1] = A[mask];	//handle base case separately (leaf states)
-	for(int i = 0;i < N; ++i){
-		if(mask & (1<<i))
-			dp[mask][i] = dp[mask][i-1] + dp[mask^(1<<i)][i-1];
-		else
-			dp[mask][i] = dp[mask][i-1];
-	}
-	F[mask] = dp[mask][N-1];
+//SOSdp
+const ll MLOG = 20;
+const ll MAXN = (1<<MLOG);
+ll dp[MAXN]; ll freq[MAXN];
+void forward1(){ // adding element to all its super set
+    for(ll bit = 0; bit < MLOG; bit++){
+        for(ll i = 0; i < MAXN; i++){
+            if(i&(1<<bit)){
+                dp[i]+=dp[i^(1<<bit)]; //add a[i] to a[j] if j&i = i
+            }
+        }
+    }
 }
-//memory optimized, super easy to code.
-for(int i = 0; i<(1<<N); ++i)
-	F[i] = A[i];
-for(int i = 0;i < N; ++i) for(int mask = 0; mask < (1<<N); ++mask){
-	if(mask & (1<<i))
-		F[mask] += F[mask^(1<<i)];
+void backward1(){
+    for(ll bit = 0; bit < MLOG; bit++){
+        for(ll i = MAXN-1; i >= 0; i--){
+            if(i&(1<<bit)){
+                dp[i]-=dp[i^(1<<bit)];
+            }
+        }
+    }
+}
+void forward2(){ // add elements to its subsets
+    for(ll bit = 0; bit < MLOG; bit++){
+        for(ll i = MAXN-1; i >= 0; i--){
+            if(i&(1<<bit)){
+                dp[i^(1<<bit)]+=dp[i];
+            }
+        }
+    }
+}
+void backward2(){
+    for(ll bit = 0; bit < MLOG; bit++){
+        for(ll i = 0; i < MAXN; i++){
+            if(i&(1<<bit)){
+                dp[i^(1<<bit)]-=dp[i];
+            }
+        }
+    }
 }
